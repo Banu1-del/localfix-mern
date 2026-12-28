@@ -72,7 +72,13 @@ app.patch('/api/bookings/:id', auth, async (req, res) => {
   } else {
     if (booking.status !== 'completed' || booking.rating) fail(400, 'You can rate a completed booking once');
     if (!Number.isInteger(rating) || rating < 1 || rating > 5) fail(400, 'Rating must be 1 to 5');
-    booking.rating = rating;
+    const ratedBooking = await Booking.findOneAndUpdate(
+      { _id: booking._id, customer: req.user.id, status: 'completed', rating: { $exists: false } },
+      { $set: { rating } },
+      { new: true, runValidators: true },
+    );
+    if (!ratedBooking) fail(400, 'You can rate a completed booking once');
+    return res.json(ratedBooking);
   }
   res.json(await booking.save());
 });

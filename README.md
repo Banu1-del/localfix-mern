@@ -16,13 +16,17 @@ React (Vite) client -> Express REST API (JWT auth) -> MongoDB (Mongoose).
 Demo users (password123): john@example.com, marcus@example.com, elena@example.com
 
 ## Screenshots
-TODO: add after running.
+![Rating](screenshots/rating.png)
 
 ## Testing
-TODO: record only the checks you actually ran (register, book, accept, complete, rate, invalid input).
+Manually tested: booking, accept, mark completed and rating (passed).
 
 ## Known limitations
 Login is lost on refresh; no pagination, admin panel, notifications or automated tests.
 
 ## Code0 usage
-TODO: 3-5 real activities. For each: what you asked, how it helped, what you verified, outcome.
+### Activity 1: Security review and rating fix
+- Asked: review server/src/app.js, then fix the non-atomic rating update.
+- How it helped: found that two rating requests at once could overwrite each other.
+- What I verified: booking, completion and rating work after the fix.
+- Outcome: fix applied. Simultaneous requests were not load-tested.
